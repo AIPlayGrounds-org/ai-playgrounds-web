@@ -37,7 +37,7 @@ export async function HeroSection({ locale }: { locale: Locale }) {
         />
       </div> */}
 
-      <div className="mx-auto flex max-w-4xl flex-col items-center text-center -translate-y-16 sm:-translate-y-20 md:-translate-y-24">
+      <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
         {/* <ScrollReveal variant="fade-in" duration={0.5}>
           <p className="mb-6 text-sm text-muted-foreground">{c.badge}</p>
         </ScrollReveal> */}
