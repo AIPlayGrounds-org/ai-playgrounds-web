@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw } = await params
   if (!isLocale(raw)) return {}
   const site = await getSiteContent(raw)
+  if (!site) return {}
   return {
     title: site.meta.tituloPagina,
     description: site.meta.descripcion,

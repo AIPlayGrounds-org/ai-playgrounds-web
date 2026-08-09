@@ -7,8 +7,8 @@ import { ScrollReveal, ScrollRevealGroup, SectionKicker } from "@/features/landi
 import type { Locale } from "@/public/i18n/config"
 import { getSectionContent } from "@/public/i18n/load"
 
-export function EventsSection({ locale }: { locale: Locale }) {
-  const c = getSectionContent(locale, "events")
+export async function EventsSection({ locale }: { locale: Locale }) {
+  const c = await getSectionContent(locale, "events")
   if (!c || !("jurado" in c)) return null
 
   return (
@@ -52,8 +52,8 @@ export function EventsSection({ locale }: { locale: Locale }) {
           <div>
             <h3 className="mb-4 text-center text-lg font-medium text-zinc-300">{c.tituloSponsors}</h3>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-zinc-500">
-              {c.sponsors.map((s: string) => (
-                <span key={s}>{s}</span>
+              {c.sponsors.map((s: { nombre: string; id?: string }) => (
+                <span key={s.nombre ?? s.id}>{s.nombre}</span>
               ))}
             </div>
           </div>

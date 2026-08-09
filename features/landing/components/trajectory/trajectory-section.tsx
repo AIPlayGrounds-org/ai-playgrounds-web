@@ -36,7 +36,7 @@ export async function TrajectorySection({ locale }: { locale: Locale }) {
           <ul className="flex flex-col gap-8">
             {c.eventosTimeline.map(
               (
-                ev: { titulo: string; descripcion: string; etiquetas: string[] },
+                ev: { titulo: string; descripcion: string; etiquetas: { etiqueta: string }[] },
                 index: number,
               ) => (
                 <ScrollReveal key={ev.titulo} variant="fade-left" delay={index * 0.07}>

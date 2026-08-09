@@ -16,6 +16,8 @@ type WaitlistContent = {
   }
 }
 
+export type { WaitlistContent }
+
 type Props = {
   content: WaitlistContent
 }

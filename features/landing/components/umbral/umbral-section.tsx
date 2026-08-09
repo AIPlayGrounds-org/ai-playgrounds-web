@@ -2,8 +2,8 @@ import { GlowingCard, HtmlSnippet, ScrollReveal, SectionKicker } from "@/feature
 import type { Locale } from "@/public/i18n/config"
 import { getSectionContent } from "@/public/i18n/load"
 
-export function UmbralSection({ locale }: { locale: Locale }) {
-  const c = getSectionContent(locale, "umbral")
+export async function UmbralSection({ locale }: { locale: Locale }) {
+  const c = await getSectionContent(locale, "umbral")
   if (!c || !("mockupUi" in c)) return null
   const m = c.mockupUi
 
@@ -49,7 +49,7 @@ export function UmbralSection({ locale }: { locale: Locale }) {
                     <span className="font-medium">{m.proyecto1.nombre}</span>
                     <span className="text-xs text-emerald-700 dark:text-emerald-300">{m.proyecto1.estado}</span>
                   </div>
-                  <p className="mt-2 font-mono text-[0.65rem] text-muted-foreground">{m.proyecto1.etiquetas.join(" · ")}</p>
+                  <p className="mt-2 font-mono text-[0.65rem] text-muted-foreground">{m.proyecto1.etiquetas.map((t: { nombre: string }) => t.nombre).join(" · ")}</p>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
                     <div
                       className="h-full rounded-full bg-primary"
@@ -65,7 +65,7 @@ export function UmbralSection({ locale }: { locale: Locale }) {
                     <span className="font-medium">{m.proyecto2.nombre}</span>
                     <span className="text-xs text-amber-800 dark:text-amber-200">{m.proyecto2.estado}</span>
                   </div>
-                  <p className="mt-2 font-mono text-[0.65rem] text-muted-foreground">{m.proyecto2.etiquetas.join(" · ")}</p>
+                  <p className="mt-2 font-mono text-[0.65rem] text-muted-foreground">{m.proyecto2.etiquetas.map((t: { nombre: string }) => t.nombre).join(" · ")}</p>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
                     <div
                       className="h-full rounded-full bg-primary/70"
@@ -79,10 +79,10 @@ export function UmbralSection({ locale }: { locale: Locale }) {
                 innerClassName="border border-dashed border-border/80 bg-muted/20 p-3 text-center"
               >
                 <div className="grid grid-cols-3 gap-2">
-                  {m.miniEstadisticas.etiquetas.map((label: string, i: number) => (
-                    <div key={label}>
+                  {m.miniEstadisticas.etiquetas.map((l: { nombre: string }, i: number) => (
+                    <div key={l.nombre}>
                       <p className="text-lg font-semibold tabular-nums">{i === 0 ? "2" : i === 1 ? "12" : "47"}</p>
-                      <p className="text-[0.65rem] text-muted-foreground">{label}</p>
+                      <p className="text-[0.65rem] text-muted-foreground">{l.nombre}</p>
                     </div>
                   ))}
                 </div>

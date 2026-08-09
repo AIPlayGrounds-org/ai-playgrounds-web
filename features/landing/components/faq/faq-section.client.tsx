@@ -28,6 +28,8 @@ type FaqContent = {
   items: FaqItem[]
 }
 
+export type { FaqContent }
+
 type Props = {
   locale: Locale
   content: FaqContent

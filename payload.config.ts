@@ -17,6 +17,9 @@ import { FaqGlobal } from './cms/globals/Faq'
 import { WaitlistGlobal } from './cms/globals/Waitlist'
 import { FooterGlobal } from './cms/globals/Footer'
 import { SiteGlobal } from './cms/globals/Site'
+import { CommunityGlobal } from './cms/globals/Community'
+import { EventsGlobal } from './cms/globals/Events'
+import { UmbralGlobal } from './cms/globals/Umbral'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -54,6 +57,9 @@ export default buildConfig({
     FaqGlobal,
     WaitlistGlobal,
     FooterGlobal,
+    CommunityGlobal,
+    EventsGlobal,
+    UmbralGlobal,
   ],
 
   secret: process.env.PAYLOAD_SECRET || '',

@@ -38,6 +38,12 @@ import footerEn from '../../public/locales/en/footer.json'
 import footerEs from '../../public/locales/es/footer.json'
 import siteEn from '../../public/locales/en/site.json'
 import siteEs from '../../public/locales/es/site.json'
+import communityEn from '../../public/locales/en/community.json'
+import communityEs from '../../public/locales/es/community.json'
+import eventsEn from '../../public/locales/en/events.json'
+import eventsEs from '../../public/locales/es/events.json'
+import umbralEn from '../../public/locales/en/umbral.json'
+import umbralEs from '../../public/locales/es/umbral.json'
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -230,8 +236,8 @@ function buildFooter() {
     const [tituloEn, enlacesEn] = enEntries[colIndex] ?? [tituloEs, enlacesEs]
     return {
       titulo: loc(tituloEs, tituloEn),
-      enlaces: (enlacesEs as any[]).map((link, linkIdx) => ({
-        etiqueta: loc(link.etiqueta, (enlacesEn as any[])?.[linkIdx]?.etiqueta ?? link.etiqueta),
+      enlaces: enlacesEs.map((link, linkIdx) => ({
+        etiqueta: loc(link.etiqueta, enlacesEn[linkIdx]?.etiqueta ?? link.etiqueta),
         href: link.href,
       })),
     }
@@ -276,6 +282,88 @@ function buildSite() {
   }
 }
 
+function buildCommunity() {
+  return {
+    etiqueta: loc(communityEs.etiqueta, communityEn.etiqueta),
+    titulo: loc(communityEs.titulo, communityEn.titulo),
+    subtitulo: loc(communityEs.subtitulo, communityEn.subtitulo),
+    redes: communityEs.redes.map((r, i) => ({
+      nombre: loc(r.nombre, communityEn.redes[i]?.nombre ?? r.nombre),
+      descripcionCorta: loc(r.descripcionCorta, communityEn.redes[i]?.descripcionCorta ?? r.descripcionCorta),
+    })),
+  }
+}
+
+function buildEvents() {
+  return {
+    etiqueta: loc(eventsEs.etiqueta, eventsEn.etiqueta),
+    titulo: loc(eventsEs.titulo, eventsEn.titulo),
+    subtitulo: loc(eventsEs.subtitulo, eventsEn.subtitulo),
+    descripcion: loc(eventsEs.descripcion, eventsEn.descripcion),
+    estadisticas: eventsEs.estadisticas.map((s, i) => ({
+      valor: s.valor,
+      etiqueta: loc(s.etiqueta, eventsEn.estadisticas[i]?.etiqueta ?? s.etiqueta),
+    })),
+    tituloJurado: loc(eventsEs.tituloJurado, eventsEn.tituloJurado),
+    jurado: eventsEs.jurado.map((j, i) => ({
+      nombre: loc(j.nombre, eventsEn.jurado[i]?.nombre ?? j.nombre),
+      rol: loc(j.rol, eventsEn.jurado[i]?.rol ?? j.rol),
+      pais: loc(j.pais, eventsEn.jurado[i]?.pais ?? j.pais),
+    })),
+    tituloSponsors: loc(eventsEs.tituloSponsors, eventsEn.tituloSponsors),
+    sponsors: eventsEs.sponsors.map((nombre, i) => ({
+      nombre: loc(nombre, eventsEn.sponsors[i] ?? nombre),
+    })),
+    cta: {
+      texto: loc(eventsEs.cta.texto, eventsEn.cta.texto),
+      url: eventsEs.cta.url,
+    },
+  }
+}
+
+function buildUmbral() {
+  return {
+    etiqueta: loc(umbralEs.etiqueta, umbralEn.etiqueta),
+    titulo: loc(umbralEs.titulo, umbralEn.titulo),
+    eslogan: loc(umbralEs.eslogan, umbralEn.eslogan),
+    descripcionHtml: loc(umbralEs.descripcionHtml, umbralEn.descripcionHtml),
+    caracteristicas: umbralEs.caracteristicas.map((f, i) => ({
+      icono: f.icono,
+      titulo: loc(f.titulo, umbralEn.caracteristicas[i]?.titulo ?? f.titulo),
+      descripcion: loc(f.descripcion, umbralEn.caracteristicas[i]?.descripcion ?? f.descripcion),
+    })),
+    mockupUi: {
+      tipo: umbralEs.mockupUi.tipo,
+      urlBarra: umbralEs.mockupUi.urlBarra,
+      cabeceraPortafolio: loc(umbralEs.mockupUi.cabeceraPortafolio, umbralEn.mockupUi.cabeceraPortafolio),
+      cohorte: loc(umbralEs.mockupUi.cohorte, umbralEn.mockupUi.cohorte),
+      etiquetaFundamentos: loc(umbralEs.mockupUi.etiquetaFundamentos, umbralEn.mockupUi.etiquetaFundamentos),
+      proyecto1: {
+        nombre: loc(umbralEs.mockupUi.proyecto1.nombre, umbralEn.mockupUi.proyecto1.nombre),
+        estado: loc(umbralEs.mockupUi.proyecto1.estado, umbralEn.mockupUi.proyecto1.estado),
+        etiquetas: umbralEs.mockupUi.proyecto1.etiquetas.map((t, i) => ({
+          nombre: loc(t, umbralEn.mockupUi.proyecto1.etiquetas[i] ?? t),
+        })),
+        porcentaje: umbralEs.mockupUi.proyecto1.porcentaje,
+      },
+      proyecto2: {
+        nombre: loc(umbralEs.mockupUi.proyecto2.nombre, umbralEn.mockupUi.proyecto2.nombre),
+        estado: loc(umbralEs.mockupUi.proyecto2.estado, umbralEn.mockupUi.proyecto2.estado),
+        etiquetas: umbralEs.mockupUi.proyecto2.etiquetas.map((t, i) => ({
+          nombre: loc(t, umbralEn.mockupUi.proyecto2.etiquetas[i] ?? t),
+        })),
+        porcentaje: umbralEs.mockupUi.proyecto2.porcentaje,
+      },
+      miniEstadisticas: {
+        etiquetas: umbralEs.mockupUi.miniEstadisticas.etiquetas.map((t, i) => ({
+          nombre: loc(t, umbralEn.mockupUi.miniEstadisticas.etiquetas[i] ?? t),
+        })),
+        nota: loc(umbralEs.mockupUi.miniEstadisticas.nota, umbralEn.mockupUi.miniEstadisticas.nota),
+      },
+    },
+  }
+}
+
 // ── Main seed function ────────────────────────────────────────────────────────
 
 async function seed() {
@@ -315,15 +403,18 @@ async function seed() {
     { slug: 'faq',        data: buildFaq() },
     { slug: 'waitlist',   data: buildWaitlist() },
     { slug: 'footer',     data: buildFooter() },
+    { slug: 'community',  data: buildCommunity() },
+    { slug: 'events',     data: buildEvents() },
+    { slug: 'umbral',     data: buildUmbral() },
   ] as const
 
   for (const g of globals) {
     payload.logger.info(`Seeding global: ${g.slug}`)
 
     await payload.updateGlobal({
-      slug: g.slug as any,
+      slug: g.slug as never,
       locale: 'all',
-      data: g.data as any,
+      data: g.data as never,
     })
     payload.logger.info(`  ✅ ${g.slug} (es + en)`)
   }

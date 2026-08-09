@@ -8,10 +8,10 @@
  */
 import type { Locale } from "@/public/i18n/config"
 import { getSectionContent } from "@/public/i18n/load"
-import { FaqSectionClient } from "./faq-section.client"
+import { FaqSectionClient, type FaqContent } from "./faq-section.client"
 
 export async function FaqSection({ locale }: { locale: Locale }) {
   const c = await getSectionContent(locale, "faq")
   if (!c || !("items" in c)) return null
-  return <FaqSectionClient locale={locale} content={c} />
+  return <FaqSectionClient locale={locale} content={c as FaqContent} />
 }
