@@ -41,7 +41,8 @@ interface ScrollRevealProps {
 
 /**
  * Scroll-triggered reveal wrapper.
- * Respects prefers-reduced-motion.
+ * Respects prefers-reduced-motion by collapsing the animation to duration 0
+ * (never by changing the rendered tree — that would cause a hydration mismatch).
  */
 export function ScrollReveal({
   children,
@@ -52,10 +53,6 @@ export function ScrollReveal({
 }: ScrollRevealProps) {
   const prefersReducedMotion = useReducedMotion()
 
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>
-  }
-
   return (
     <motion.div
       className={className}
@@ -63,11 +60,15 @@ export function ScrollReveal({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        ...EASE_OUT_QUART,
-        duration,
-        delay,
-      }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : {
+              ...EASE_OUT_QUART,
+              duration,
+              delay,
+            }
+      }
     >
       {children}
     </motion.div>
@@ -111,7 +112,7 @@ export function ScrollRevealGroup({
       ...(baseVariant.visible as object),
       transition: {
         ...EASE_OUT_QUART,
-        duration,
+        duration: prefersReducedMotion ? 0 : duration,
       },
     },
   }
@@ -120,7 +121,7 @@ export function ScrollRevealGroup({
     <motion.div
       className={className}
       variants={containerVariants}
-      initial={prefersReducedMotion ? "visible" : "hidden"}
+      initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
     >

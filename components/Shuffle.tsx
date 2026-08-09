@@ -90,6 +90,10 @@ const Shuffle: React.FC<ShuffleProps> = ({
     () => {
       if (!ref.current || !text || !fontsLoaded) return;
       if (respectReducedMotion && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Reduced motion: show the text as-is, no shuffle animation.
+        // Without this, the element stays `invisible` forever because the
+        // ScrollTrigger (and its setReady(true)) never runs.
+        setReady(true);
         onShuffleComplete?.();
         return;
       }
